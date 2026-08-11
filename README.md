@@ -12,6 +12,7 @@ python3 scripts/fetch_osm.py
 python3 scripts/validate_geojson.py
 python3 scripts/fetch_gsi_dem.py
 blender --background --python blender/build_scene.py
+python3 scripts/audit_open_imagery.py
 ```
 
 `build_scene.py` は地形、建物、道路、鉄道、水域を一度に生成し、`output/zushi_digital_twin.blend` へ保存します。Blender GUIでは **Scripting** ワークスペースで同ファイルを開き、**Run Script** を実行しても同じです。GeoJSONやDEMがない場合は、対応するfetchコマンドを先に成功させてください。個別確認用に `import_city.py` と `import_terrain.py` も単独実行できます。
@@ -19,6 +20,10 @@ blender --background --python blender/build_scene.py
 `fetch_gsi_dem.py` は指定範囲（south 35.2865, west 139.5650, north 35.3025, east 139.5855）の地理院標高タイル（DEM10B、ズーム14）を取得し、`data/terrain/gsi_dem.json` に切り出します。標高はメートルの実値で、`z_scale=1.0`（Z誇張なし）です。取得時とBlender読み込み時の両方で標高min/maxを表示します。再取得にはネットワーク接続が必要です。
 
 `blender/geo_utils.py` はOSMとDEMで共通の局所メートル座標変換と、DEMグリッドの双線形標高補間を提供します。建物はフットプリント頂点と重心の標高中央値を水平な地盤面として上向きにextrudeします。道路と鉄道は最大10 m間隔へ細分化して各点のDEM標高へ追従し、地形とのちらつき・埋没を避けるため道路は0.08 m、鉄道は0.12 mだけ上げます。海岸水域は0 m基準、内陸水域と河川は局所DEM標高に0.03 mを加えます。
+
+## Open imagery audit
+
+`scripts/audit_open_imagery.py` は `capture_points.geojson` のCP01〜CP14から100 m圏を調べ、KartaViewとWikimedia Commonsの公開メタデータを `data/imagery/open_imagery_index.json` に保存します。Mapillaryは`MAPILLARY_ACCESS_TOKEN`が明示的に与えられた場合だけ照会し、トークン取得や登録は自動で行いません。画像ファイルは保存しません。地点ごとのA/B/C判定、判別可能属性、現地撮影の残課題、ライセンス運用は [OPEN_IMAGERY_AUDIT.md](docs/OPEN_IMAGERY_AUDIT.md) を参照してください。
 
 ## Current limitations
 
