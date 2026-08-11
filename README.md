@@ -13,6 +13,7 @@ python3 scripts/validate_geojson.py
 python3 scripts/fetch_gsi_dem.py
 blender --background --python blender/build_scene.py
 python3 scripts/audit_open_imagery.py
+python3 scripts/generate_field_capture_mission.py
 ```
 
 `build_scene.py` は地形、建物、道路、鉄道、水域を一度に生成し、`output/zushi_digital_twin.blend` へ保存します。Blender GUIでは **Scripting** ワークスペースで同ファイルを開き、**Run Script** を実行しても同じです。GeoJSONやDEMがない場合は、対応するfetchコマンドを先に成功させてください。個別確認用に `import_city.py` と `import_terrain.py` も単独実行できます。
@@ -24,6 +25,10 @@ python3 scripts/audit_open_imagery.py
 ## Open imagery audit
 
 `scripts/audit_open_imagery.py` は `capture_points.geojson` のCP01〜CP14から100 m圏を調べ、KartaViewとWikimedia Commonsの公開メタデータを `data/imagery/open_imagery_index.json` に保存します。Mapillaryは`MAPILLARY_ACCESS_TOKEN`が明示的に与えられた場合だけ照会し、トークン取得や登録は自動で行いません。画像ファイルは保存しません。地点ごとのA/B/C判定、判別可能属性、現地撮影の残課題、ライセンス運用は [OPEN_IMAGERY_AUDIT.md](docs/OPEN_IMAGERY_AUDIT.md) を参照してください。
+
+## Field capture mission
+
+`scripts/generate_field_capture_mission.py` はオープン画像監査を読み、C判定10地点を主対象、B判定4地点を不足要素だけの差分補完として、GeoJSONとCSVチェックリストを生成します。スマホで使う最短順、撮影量・方向、雨天判断、保存構成、地点修正方法は [FIELD_CAPTURE_MISSION.md](docs/FIELD_CAPTURE_MISSION.md) を参照してください。
 
 ## Current limitations
 
