@@ -8,3 +8,4 @@ data/raw/*
 !data/raw/.gitkeep
 data/geojson/*
 !data/geojson/.gitkeep
+!data/geojson/capture_points.geojson
