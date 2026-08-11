@@ -1,30 +1,14 @@
-"""Import the fetched GSI DEM grid into Blender without vertical exaggeration.
-
-Run after ``blender/import_city.py`` or by itself from the project root:
-    blender --python blender/import_terrain.py
-"""
-import json
-import math
+"""Import the fetched GSI DEM grid into Blender without vertical exaggeration."""
+import sys
 from pathlib import Path
 
 import bpy
 
-STATION_LAT = 35.2963
-STATION_LON = 139.5784
-METERS_PER_LATITUDE_DEGREE = 111_320.0
-METERS_PER_LONGITUDE_DEGREE = 111_320.0 * math.cos(math.radians(STATION_LAT))
-ROOT = Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()
-DEM_PATH = ROOT / "data" / "terrain" / "gsi_dem.json"
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-
-def local_xy(lon, lat):
-    """Use the exact same local-metre transform as import_city.py."""
-    return ((lon - STATION_LON) * METERS_PER_LONGITUDE_DEGREE,
-            (lat - STATION_LAT) * METERS_PER_LATITUDE_DEGREE)
-
-
-def interpolate(start, end, index, count):
-    return start if count <= 1 else start + (end - start) * index / (count - 1)
+from geo_utils import DEM_PATH, DemGrid, local_xy  # noqa: E402
 
 
 def make_material():
@@ -36,29 +20,21 @@ def make_material():
     return material
 
 
-def import_terrain(path=DEM_PATH):
-    if not path.exists():
-        raise FileNotFoundError(f"DEM not found: {path}; run scripts/fetch_gsi_dem.py first")
-    with path.open(encoding="utf-8") as handle:
-        dem = json.load(handle)
-    if dem.get("z_scale") != 1.0 or dem.get("elevation_unit") != "metre":
-        raise ValueError("DEM must contain unscaled metre elevations (z_scale=1.0)")
-    grid = dem["grid"]
-    width, height = grid["width"], grid["height"]
+def import_terrain(path=DEM_PATH, dem=None):
+    dem = dem or DemGrid.load(path)
     vertices = []
     indices = {}
-    for row_index, row in enumerate(dem["elevations"]):
-        lat = interpolate(grid["north"], grid["south"], row_index, height)
+    for row_index, row in enumerate(dem.elevations):
         for column_index, elevation in enumerate(row):
             if elevation is None:
                 continue
-            lon = interpolate(grid["west"], grid["east"], column_index, width)
+            lon, lat = dem.lon_lat_at(row_index, column_index)
             x, y = local_xy(lon, lat)
             indices[(row_index, column_index)] = len(vertices)
             vertices.append((x, y, float(elevation)))
     faces = []
-    for row_index in range(height - 1):
-        for column_index in range(width - 1):
+    for row_index in range(dem.height - 1):
+        for column_index in range(dem.width - 1):
             corners = ((row_index, column_index), (row_index, column_index + 1),
                        (row_index + 1, column_index + 1), (row_index + 1, column_index))
             if all(corner in indices for corner in corners):
@@ -75,15 +51,15 @@ def import_terrain(path=DEM_PATH):
     mesh.update()
     mesh.materials.append(make_material())
     terrain = bpy.data.objects.new("GSI_Terrain", mesh)
-    terrain["source"] = dem["source"]
+    terrain["source"] = dem.payload["source"]
     terrain["z_scale"] = 1.0
-    terrain["elevation_min_m"] = dem["min_elevation"]
-    terrain["elevation_max_m"] = dem["max_elevation"]
+    terrain["elevation_min_m"] = dem.payload["min_elevation"]
+    terrain["elevation_max_m"] = dem.payload["max_elevation"]
     collection.objects.link(terrain)
     bpy.context.scene.unit_settings.system = "METRIC"
     bpy.context.scene.unit_settings.length_unit = "METERS"
     print(f"GSI terrain import complete: {len(vertices)} vertices, {len(faces)} faces")
-    print(f"Elevation min/max: {dem['min_elevation']:.2f} m / {dem['max_elevation']:.2f} m; Z scale: 1.0")
+    print(f"Elevation min/max: {dem.payload['min_elevation']:.2f} m / {dem.payload['max_elevation']:.2f} m; Z scale: 1.0")
     return terrain
 
 

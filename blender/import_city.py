@@ -1,24 +1,22 @@
-"""Import generated Zushi GeoJSON layers into an editable Blender scene.
-
-Run from the project root with: blender --python blender/import_city.py
-"""
-import bpy
+"""Import Zushi GeoJSON layers and drape them onto the GSI DEM terrain."""
 import json
 import math
+import statistics
+import sys
 from pathlib import Path
+
+import bpy
 from mathutils import Vector
 
-STATION_LAT = 35.2963
-STATION_LON = 139.5784
-METERS_PER_LATITUDE_DEGREE = 111_320.0
-METERS_PER_LONGITUDE_DEGREE = 111_320.0 * math.cos(math.radians(STATION_LAT))
-ROOT = Path(__file__).resolve().parents[1] if "__file__" in globals() else Path.cwd()
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
+from geo_utils import DEM_PATH, ROOT, DemGrid, densify_lon_lat, local_xy  # noqa: E402
 
-def local_xy(lon, lat):
-    """Approximate WGS84 coordinates as local metres around JR Zushi Station."""
-    return ((lon - STATION_LON) * METERS_PER_LONGITUDE_DEGREE,
-            (lat - STATION_LAT) * METERS_PER_LATITUDE_DEGREE)
+ROAD_OFFSET = 0.08
+RAILWAY_OFFSET = 0.12
+WATER_OFFSET = 0.03
 
 
 def clean_scene():
@@ -32,12 +30,6 @@ def make_collection(name):
     collection = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(collection)
     return collection
-
-
-def move_to_collection(obj, collection):
-    for existing in list(obj.users_collection):
-        existing.objects.unlink(obj)
-    collection.objects.link(obj)
 
 
 def make_material(name, color):
@@ -72,7 +64,8 @@ def building_height(properties):
             return levels * 3.0
     except ValueError:
         pass
-    by_type = {"house": 7.0, "residential": 9.0, "apartments": 18.0, "commercial": 12.0, "industrial": 10.0, "school": 12.0}
+    by_type = {"house": 7.0, "residential": 9.0, "apartments": 18.0, "commercial": 12.0,
+               "industrial": 10.0, "school": 12.0}
     return by_type.get(str(properties.get("building", "")).lower(), 9.0)
 
 
@@ -84,42 +77,6 @@ def polygon_rings(geometry):
     return []
 
 
-def create_building(ring, properties, collection, material):
-    if len(ring) < 4:
-        return
-    points = [local_xy(lon, lat) for lon, lat in ring[:-1]]
-    if len(points) < 3:
-        return
-    height = building_height(properties)
-    count = len(points)
-    vertices = [(x, y, 0.0) for x, y in points] + [(x, y, height) for x, y in points]
-    faces = [tuple(range(count)), tuple(range(count, count * 2))]
-    faces.extend((index, (index + 1) % count, (index + 1) % count + count, index + count) for index in range(count))
-    mesh = bpy.data.meshes.new("BuildingFootprint")
-    mesh.from_pydata(vertices, [], faces)
-    mesh.materials.append(material)
-    obj = bpy.data.objects.new(properties.get("name") or f"Building_{properties.get('osm_id', 'unknown')}", mesh)
-    collection.objects.link(obj)
-
-
-def create_curve(points, name, collection, material, width):
-    if len(points) < 2:
-        return
-    curve = bpy.data.curves.new(name, "CURVE")
-    curve.dimensions = "3D"
-    curve.resolution_u = 1
-    curve.bevel_depth = width / 2.0
-    curve.bevel_resolution = 0
-    spline = curve.splines.new("POLY")
-    spline.points.add(len(points) - 1)
-    for point, (lon, lat) in zip(spline.points, points):
-        x, y = local_xy(lon, lat)
-        point.co = (x, y, 0.08, 1.0)
-    curve.materials.append(material)
-    obj = bpy.data.objects.new(name, curve)
-    collection.objects.link(obj)
-
-
 def line_parts(geometry):
     if geometry["type"] == "LineString":
         return [geometry["coordinates"]]
@@ -128,7 +85,81 @@ def line_parts(geometry):
     return []
 
 
-def import_layers():
+def representative_ground(ring, dem, default=0.0):
+    """Use the median of footprint vertices plus centroid for a stable level base."""
+    open_ring = ring[:-1] if ring and ring[0] == ring[-1] else ring
+    if not open_ring:
+        return default
+    centroid = (sum(point[0] for point in open_ring) / len(open_ring),
+                sum(point[1] for point in open_ring) / len(open_ring))
+    samples = [dem.elevation_lon_lat(*point) for point in [*open_ring, centroid]]
+    valid = [value for value in samples if value is not None]
+    return statistics.median(valid) if valid else default
+
+
+def create_prism(ring, base_z, height, name, collection, material):
+    if len(ring) < 4:
+        return None
+    points = [local_xy(lon, lat) for lon, lat in ring[:-1]]
+    if len(points) < 3:
+        return None
+    count = len(points)
+    vertices = [(x, y, base_z) for x, y in points] + [(x, y, base_z + height) for x, y in points]
+    faces = [tuple(reversed(range(count))), tuple(range(count, count * 2))]
+    faces.extend((index, (index + 1) % count, (index + 1) % count + count, index + count)
+                 for index in range(count))
+    mesh = bpy.data.meshes.new(f"{name}_Mesh")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(material)
+    obj = bpy.data.objects.new(name, mesh)
+    obj["ground_elevation_m"] = base_z
+    collection.objects.link(obj)
+    return obj
+
+
+def create_building(ring, properties, dem, collection, material):
+    ground = representative_ground(ring, dem)
+    name = properties.get("name") or f"Building_{properties.get('osm_id', 'unknown')}"
+    return create_prism(ring, ground, building_height(properties), name, collection, material)
+
+
+def create_draped_curve(points, name, dem, collection, material, width, offset, flat_elevation=None):
+    samples = densify_lon_lat(points)
+    if len(samples) < 2:
+        return None
+    curve = bpy.data.curves.new(name, "CURVE")
+    curve.dimensions = "3D"
+    curve.resolution_u = 1
+    curve.bevel_depth = width / 2.0
+    curve.bevel_resolution = 0
+    spline = curve.splines.new("POLY")
+    spline.points.add(len(samples) - 1)
+    elevations = []
+    for point, (lon, lat) in zip(spline.points, samples):
+        x, y = local_xy(lon, lat)
+        elevation = (dem.elevation_or_zero(lon, lat) + offset
+                     if flat_elevation is None else flat_elevation)
+        elevations.append(elevation)
+        point.co = (x, y, elevation, 1.0)
+    curve.materials.append(material)
+    obj = bpy.data.objects.new(name, curve)
+    obj["draped_to_gsi_dem"] = flat_elevation is None
+    obj["surface_offset_m"] = offset
+    obj["elevation_min_m"] = min(elevations)
+    obj["elevation_max_m"] = max(elevations)
+    collection.objects.link(obj)
+    return obj
+
+
+def water_ground(ring, properties, dem):
+    """Keep coast/sea at zero; place inland water on its local terrain level."""
+    if properties.get("natural") == "coastline":
+        return 0.0
+    return representative_ground(ring, dem, default=0.0)
+
+
+def import_layers(dem=None):
+    dem = dem or DemGrid.load(DEM_PATH)
     buildings = make_collection("Buildings")
     roads = make_collection("Roads")
     railways = make_collection("Railways")
@@ -139,25 +170,40 @@ def import_layers():
         "railway": make_material("Railway", (0.32, 0.22, 0.15)),
         "water": make_material("Water", (0.08, 0.35, 0.60)),
     }
+    counts = {"buildings": 0, "roads": 0, "railways": 0, "water": 0}
     for feature in read_features("buildings"):
+        props = feature.get("properties", {})
         for ring in polygon_rings(feature["geometry"]):
-            create_building(ring, feature.get("properties", {}), buildings, mats["building"])
-    road_widths = {"motorway": 9.0, "primary": 7.0, "secondary": 6.0, "tertiary": 5.0, "residential": 4.0, "service": 3.0, "footway": 1.5, "path": 1.2}
+            if create_building(ring, props, dem, buildings, mats["building"]):
+                counts["buildings"] += 1
+    road_widths = {"motorway": 9.0, "primary": 7.0, "secondary": 6.0, "tertiary": 5.0,
+                   "residential": 4.0, "service": 3.0, "footway": 1.5, "path": 1.2}
     for feature in read_features("roads"):
         props = feature.get("properties", {})
         width = road_widths.get(props.get("highway"), 3.0)
         for points in line_parts(feature["geometry"]):
-            create_curve(points, f"Road_{props.get('osm_id', 'unknown')}", roads, mats["road"], width)
+            if create_draped_curve(points, f"Road_{props.get('osm_id', 'unknown')}", dem, roads,
+                                    mats["road"], width, ROAD_OFFSET):
+                counts["roads"] += 1
     for feature in read_features("railways"):
         props = feature.get("properties", {})
         for points in line_parts(feature["geometry"]):
-            create_curve(points, f"Railway_{props.get('osm_id', 'unknown')}", railways, mats["railway"], 1.4)
+            if create_draped_curve(points, f"Railway_{props.get('osm_id', 'unknown')}", dem, railways,
+                                    mats["railway"], 1.4, RAILWAY_OFFSET):
+                counts["railways"] += 1
     for feature in read_features("water"):
         props = feature.get("properties", {})
         for ring in polygon_rings(feature["geometry"]):
-            create_building(ring, {**props, "height": "0.03", "name": f"Water_{props.get('osm_id', 'unknown')}"}, water, mats["water"])
+            name = f"Water_{props.get('osm_id', 'unknown')}"
+            if create_prism(ring, water_ground(ring, props, dem), WATER_OFFSET, name, water, mats["water"]):
+                counts["water"] += 1
         for points in line_parts(feature["geometry"]):
-            create_curve(points, f"Waterway_{props.get('osm_id', 'unknown')}", water, mats["water"], 2.0)
+            flat_elevation = WATER_OFFSET if props.get("natural") == "coastline" else None
+            if create_draped_curve(points, f"Waterway_{props.get('osm_id', 'unknown')}", dem, water,
+                                    mats["water"], 2.0, WATER_OFFSET, flat_elevation=flat_elevation):
+                counts["water"] += 1
+    print("Draped city layers:", ", ".join(f"{name}={count}" for name, count in counts.items()))
+    return counts
 
 
 def setup_scene():
@@ -165,11 +211,6 @@ def setup_scene():
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.length_unit = "METERS"
     scene.render.engine = "BLENDER_EEVEE_NEXT"
-    ground_material = make_material("Ground", (0.16, 0.23, 0.12))
-    bpy.ops.mesh.primitive_plane_add(size=3500, location=(0, 0, -0.04))
-    ground = bpy.context.object
-    ground.name = "Ground"
-    ground.data.materials.append(ground_material)
     bpy.ops.object.light_add(type="SUN", location=(0, 0, 600))
     sun = bpy.context.object
     sun.name = "Sun"
@@ -186,8 +227,9 @@ def setup_scene():
 def main():
     clean_scene()
     setup_scene()
-    import_layers()
-    print("Zushi city import complete")
+    dem = DemGrid.load()
+    import_layers(dem)
+    print("Zushi draped city import complete")
 
 
 if __name__ == "__main__":
