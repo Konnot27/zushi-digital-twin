@@ -15,16 +15,22 @@
 - 最大10 m間隔でDEMへ追従する道路（+0.08 m）・鉄道（+0.12 m）
 - 海岸0 m基準、内陸水域・河川DEM追従（+0.03 m）の水域処理
 - 一発生成と`.blend`保存を行う`blender/build_scene.py`
+- CP01〜CP14のKartaView・Wikimedia Commons公開画像メタデータ監査
+- 100 m圏の画像索引62レコード（54ユニーク、景観関連16レコード）
+- 景観再現可用性判定: A=0、B=4（CP01/09/10/12）、C=10
+- ファイル別ライセンス・作者・帰属・距離・撮影日・headingの保存
 
 ## IN PROGRESS
 
 - Overpass APIからの初回実データ取得
 - 取得済みGeoJSONを使ったBlenderシーン確認
 - Blender実行環境での完成シーン読み込み確認
+- C判定10地点の現地撮影と、B判定4地点の不足方向・現況差分撮影
 
 ## NEXT
 
 - 橋・トンネル・大規模斜面建物の個別標高処理
+- CP01/10/12/09の順でWeb画像を仮モデル参照へ適用
 - 逗子市オープンデータによるPOIレイヤー
 - relation・複雑なポリゴン・詳細な道路幅の改善
 
@@ -38,3 +44,6 @@
 - 共通モジュールを含む全Pythonファイルの構文チェックは成功。
 - DEM既存グリッド点の補間値一致（4.24 m）、局所座標の往復、線分細分化をPythonで検証済み。
 - Blender CLIがないため`output/zushi_digital_twin.blend`の生成確認は未実施。Blenderクラッシュは発生していない。
+- KartaView・Wikimedia CommonsはAPIキーなしで照会成功。全CPの最終結果に取得エラーなし。
+- MapillaryはGraph APIトークンが未提供のため未照会。登録・トークン取得・課金サービス利用は行っていない。
+- Google Street Viewは自動照会・取得・保存・テクスチャ利用を行っていない。

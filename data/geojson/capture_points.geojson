@@ -1,0 +1,413 @@
+{
+  "type": "FeatureCollection",
+  "name": "Zushi field capture points",
+  "bbox": [
+    139.565,
+    35.2865,
+    139.5855,
+    35.3025
+  ],
+  "metadata": {
+    "generated_from": [
+      "data/geojson/roads.geojson",
+      "data/geojson/buildings.geojson",
+      "data/terrain/gsi_dem.json"
+    ],
+    "method": "semantic anchors snapped to nearest OSM road vertex; GSI DEM and 60 m building density appended",
+    "crs": "WGS84 (EPSG:4326)"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5787909,
+          35.2976155
+        ]
+      },
+      "properties": {
+        "id": "CP01",
+        "name": "JR逗子駅東口・駅前広場",
+        "category": "駅前",
+        "purpose": "駅前の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "video",
+        "recommended_direction": "駅舎を背に海側へ。最後に左右へゆっくりパン",
+        "checklist": "駅舎、改札への入口、バス・タクシー動線、駅前看板、舗装、街路樹",
+        "priority": 1,
+        "route_order": 1,
+        "latitude": 35.2976155,
+        "longitude": 139.5787909,
+        "dem_elevation_m": 9.14,
+        "nearest_osm_road": "footway",
+        "anchor_snap_distance_m": 7.1,
+        "off_road_capture": false,
+        "buildings_within_60m": 9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.577882,
+          35.2969604
+        ]
+      },
+      "properties": {
+        "id": "CP02",
+        "name": "駅前商店街入口",
+        "category": "商店街入口",
+        "purpose": "商店街入口の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "photo",
+        "recommended_direction": "駅側から通りの奥（海側）／反対向きも1枚",
+        "checklist": "商店街の入口サイン、連続する庇、ファサード高さ、歩道幅、路上設備",
+        "priority": 1,
+        "route_order": 2,
+        "latitude": 35.2969604,
+        "longitude": 139.577882,
+        "dem_elevation_m": 8.77,
+        "nearest_osm_road": "unclassified",
+        "anchor_snap_distance_m": 42.6,
+        "off_road_capture": false,
+        "buildings_within_60m": 40
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5743749,
+          35.2970499
+        ]
+      },
+      "properties": {
+        "id": "CP03",
+        "name": "なぎさ通り東側",
+        "category": "なぎさ通り",
+        "purpose": "なぎさ通りの景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "video",
+        "recommended_direction": "海側へ直進しながら。開始時に駅側も5秒",
+        "checklist": "店舗の連続性、看板、庇、道路断面、駐停車、自転車、電柱・電線",
+        "priority": 1,
+        "route_order": 3,
+        "latitude": 35.2970499,
+        "longitude": 139.5743749,
+        "dem_elevation_m": 7.3,
+        "nearest_osm_road": "鎌倉葉山線",
+        "anchor_snap_distance_m": 3.8,
+        "off_road_capture": false,
+        "buildings_within_60m": 69
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5735223,
+          35.2966237
+        ]
+      },
+      "properties": {
+        "id": "CP04",
+        "name": "なぎさ通り主要交差点",
+        "category": "特徴的な交差点",
+        "purpose": "特徴的な交差点の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "photo",
+        "recommended_direction": "交差点の四隅から対角方向。海側と駅側を各1枚",
+        "checklist": "角地建物、信号・標識、横断歩道、隅切り、路面表示、見通し",
+        "priority": 1,
+        "route_order": 4,
+        "latitude": 35.2966237,
+        "longitude": 139.5735223,
+        "dem_elevation_m": 5.6,
+        "nearest_osm_road": "service",
+        "anchor_snap_distance_m": 25.4,
+        "off_road_capture": false,
+        "buildings_within_60m": 49
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5737915,
+          35.2958572
+        ]
+      },
+      "properties": {
+        "id": "CP05",
+        "name": "なぎさ通りから入る路地",
+        "category": "路地",
+        "purpose": "路地の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "video",
+        "recommended_direction": "路地入口から海側へ10〜15m歩く",
+        "checklist": "路地幅、側溝、塀、室外機、電柱、玄関のセットバック、路面素材",
+        "priority": 2,
+        "route_order": 5,
+        "latitude": 35.2958572,
+        "longitude": 139.5737915,
+        "dem_elevation_m": 4.5,
+        "nearest_osm_road": "residential",
+        "anchor_snap_distance_m": 7.5,
+        "off_road_capture": false,
+        "buildings_within_60m": 37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.572807,
+          35.2951437
+        ]
+      },
+      "properties": {
+        "id": "CP06",
+        "name": "新宿側の住宅地",
+        "category": "住宅地",
+        "purpose": "住宅地の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "photo",
+        "recommended_direction": "道路軸に沿って海側・駅側。左右の立面も各1枚",
+        "checklist": "住宅の階数、屋根、塀・生垣、駐車場、植栽、電線、道路境界",
+        "priority": 2,
+        "route_order": 6,
+        "latitude": 35.2951437,
+        "longitude": 139.572807,
+        "dem_elevation_m": 3.73,
+        "nearest_osm_road": "residential",
+        "anchor_snap_distance_m": 5.2,
+        "off_road_capture": false,
+        "buildings_within_60m": 40
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5717756,
+          35.294703
+        ]
+      },
+      "properties": {
+        "id": "CP07",
+        "name": "住宅地の折れ・小交差点",
+        "category": "特徴的な交差点",
+        "purpose": "特徴的な交差点の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "photo",
+        "recommended_direction": "進行方向の海側と、左右の分岐を水平に",
+        "checklist": "道路の折れ、交差部形状、カーブミラー、標識、角地の塀、坂の勾配",
+        "priority": 2,
+        "route_order": 7,
+        "latitude": 35.294703,
+        "longitude": 139.5717756,
+        "dem_elevation_m": 2.49,
+        "nearest_osm_road": "residential",
+        "anchor_snap_distance_m": 3.7,
+        "off_road_capture": false,
+        "buildings_within_60m": 31
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5717525,
+          35.2939761
+        ]
+      },
+      "properties": {
+        "id": "CP08",
+        "name": "海への見通しが開く地点",
+        "category": "海が見え始める地点",
+        "purpose": "海が見え始める地点の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "video",
+        "recommended_direction": "駅側から海側へ歩き、海が見えた瞬間に停止して5秒",
+        "checklist": "海の見え方、道路縦断、空の抜け、建物高さ、電柱、植栽、光の変化",
+        "priority": 1,
+        "route_order": 8,
+        "latitude": 35.2939761,
+        "longitude": 139.5717525,
+        "dem_elevation_m": 1.73,
+        "nearest_osm_road": "residential",
+        "anchor_snap_distance_m": 1.6,
+        "off_road_capture": false,
+        "buildings_within_60m": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5714426,
+          35.2935943
+        ]
+      },
+      "properties": {
+        "id": "CP09",
+        "name": "国道134号手前・海岸入口",
+        "category": "海岸入口",
+        "purpose": "海岸入口の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "photo",
+        "recommended_direction": "海側正面、駅側振り返り、左右の国道を各1枚",
+        "checklist": "入口サイン、横断動線、ガードレール、信号、歩道、砂・植生、国道との高低差",
+        "priority": 1,
+        "route_order": 9,
+        "latitude": 35.2935943,
+        "longitude": 139.5714426,
+        "dem_elevation_m": 1.17,
+        "nearest_osm_road": "国道134号",
+        "anchor_snap_distance_m": 0.0,
+        "off_road_capture": false,
+        "buildings_within_60m": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.573037,
+          35.291083
+        ]
+      },
+      "properties": {
+        "id": "CP10",
+        "name": "逗子海岸・汀線方向",
+        "category": "海岸",
+        "purpose": "海岸の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "video",
+        "recommended_direction": "海岸入口から汀線へ。最後に東西へゆっくりパン",
+        "checklist": "砂浜勾配、護岸、海の高さ感、山並み、海岸施設、植生、漂着物",
+        "priority": 1,
+        "route_order": 10,
+        "latitude": 35.291083,
+        "longitude": 139.573037,
+        "dem_elevation_m": 0.47,
+        "nearest_osm_road": "国道134号",
+        "anchor_snap_distance_m": 59.9,
+        "off_road_capture": true,
+        "buildings_within_60m": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.574864,
+          35.2974041
+        ]
+      },
+      "properties": {
+        "id": "CP11",
+        "name": "池田通り踏切周辺",
+        "category": "鉄道・道路境界",
+        "purpose": "鉄道・道路境界の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "photo",
+        "recommended_direction": "踏切に正対。安全な位置から線路左右と道路両方向",
+        "checklist": "遮断機、警報機、線路高さ、舗装、架線柱、歩行者幅、周辺看板",
+        "priority": 2,
+        "route_order": 11,
+        "latitude": 35.2974041,
+        "longitude": 139.574864,
+        "dem_elevation_m": 8.25,
+        "nearest_osm_road": "鎌倉葉山線",
+        "anchor_snap_distance_m": 9.9,
+        "off_road_capture": false,
+        "buildings_within_60m": 34
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5779604,
+          35.2945211
+        ]
+      },
+      "properties": {
+        "id": "CP12",
+        "name": "逗子銀座通り中景",
+        "category": "商店街",
+        "purpose": "商店街の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "video",
+        "recommended_direction": "駅側から田越川側へ一定速度で歩く",
+        "checklist": "ファサード、店舗間口、庇、看板密度、歩道幅、荷捌き、街路灯",
+        "priority": 2,
+        "route_order": 12,
+        "latitude": 35.2945211,
+        "longitude": 139.5779604,
+        "dem_elevation_m": 6.14,
+        "nearest_osm_road": "unclassified",
+        "anchor_snap_distance_m": 3.4,
+        "off_road_capture": false,
+        "buildings_within_60m": 39
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5795447,
+          35.2921302
+        ]
+      },
+      "properties": {
+        "id": "CP13",
+        "name": "田越川・橋周辺",
+        "category": "河川・橋",
+        "purpose": "河川・橋の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "photo",
+        "recommended_direction": "橋上から上流・下流。橋を横から1枚",
+        "checklist": "水位、護岸、橋桁、欄干、河川沿い建物、植生、道路との高さ関係",
+        "priority": 3,
+        "route_order": 13,
+        "latitude": 35.2921302,
+        "longitude": 139.5795447,
+        "dem_elevation_m": 5.17,
+        "nearest_osm_road": "footway",
+        "anchor_snap_distance_m": 5.3,
+        "off_road_capture": false,
+        "buildings_within_60m": 28
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5754561,
+          35.2935665
+        ]
+      },
+      "properties": {
+        "id": "CP14",
+        "name": "住宅地の細街路",
+        "category": "路地",
+        "purpose": "路地の景観要素と、Blender再現に必要な寸法・素材・高さ関係を記録する",
+        "media": "photo",
+        "recommended_direction": "路地の中心軸を海側・駅側。左右の境界も各1枚",
+        "checklist": "細街路幅、側溝、塀、玄関、電柱、ゴミ置場、植木鉢、舗装補修",
+        "priority": 3,
+        "route_order": 14,
+        "latitude": 35.2935665,
+        "longitude": 139.5754561,
+        "dem_elevation_m": 4.09,
+        "nearest_osm_road": "unclassified",
+        "anchor_snap_distance_m": 3.0,
+        "off_road_capture": false,
+        "buildings_within_60m": 32
+      }
+    }
+  ]
+}
