@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.blend1
+output/*
+!output/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/geojson/*
+!data/geojson/.gitkeep
