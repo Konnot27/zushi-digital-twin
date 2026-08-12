@@ -1,0 +1,457 @@
+{
+  "type": "FeatureCollection",
+  "name": "Zushi required field capture mission",
+  "metadata": {
+    "source": "data/imagery/open_imagery_index.json",
+    "route": [
+      "CP01",
+      "CP02",
+      "CP12",
+      "CP13",
+      "CP14",
+      "CP11",
+      "CP03",
+      "CP04",
+      "CP05",
+      "CP06",
+      "CP07",
+      "CP08",
+      "CP09",
+      "CP10"
+    ],
+    "rule": "C points are primary; B points capture only elements missing from the Web audit; A points are omitted."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5787909,
+          35.2976155
+        ]
+      },
+      "properties": {
+        "cp_id": "CP01",
+        "name": "JR逗子駅東口・駅前広場",
+        "audit_grade": "B",
+        "mission_class": "差分補完",
+        "route_order": 1,
+        "required": true,
+        "priority": "P2-補完必須",
+        "photo_count": 4,
+        "video_seconds": 20,
+        "direction": "海側、駅側、バス・タクシー乗場左右",
+        "missing_elements": "東口広場の全方向、歩道幅、乗場設備、現況看板",
+        "blender_target": "駅前広場、道路断面、路上設備、現況テクスチャ",
+        "already_confirmed_on_web": [
+          "建物階数",
+          "屋根形状",
+          "外壁色・素材",
+          "看板",
+          "植栽",
+          "道路舗装"
+        ],
+        "rain_sensitive": "雨滴で舗装・看板色が変わる",
+        "folder": "data/field_capture/CP01/",
+        "photo_filename_example": "CP01_facade_left_01.jpg",
+        "video_filename_example": "CP01_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.577882,
+          35.2969604
+        ]
+      },
+      "properties": {
+        "cp_id": "CP02",
+        "name": "駅前商店街入口",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 2,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 6,
+        "video_seconds": 30,
+        "direction": "入口正面、左右斜め、道路反対側、駅側、海側",
+        "missing_elements": "商店街入口、庇、連続ファサード、看板、歩道幅、路上設備",
+        "blender_target": "商店街入口モデル、店舗立面、歩道・庇断面",
+        "already_confirmed_on_web": [],
+        "rain_sensitive": "庇下の明暗、看板反射、歩行者混雑",
+        "folder": "data/field_capture/CP02/",
+        "photo_filename_example": "CP02_facade_left_01.jpg",
+        "video_filename_example": "CP02_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5779604,
+          35.2945211
+        ]
+      },
+      "properties": {
+        "cp_id": "CP12",
+        "name": "逗子銀座通り中景",
+        "audit_grade": "B",
+        "mission_class": "差分補完",
+        "route_order": 3,
+        "required": true,
+        "priority": "P2-補完必須",
+        "photo_count": 4,
+        "video_seconds": 30,
+        "direction": "未撮影側ファサード、道路反対側、駅側walk、田越川側walk",
+        "missing_elements": "通りの連続面、両方向、歩道幅、街路灯、店舗間の接続",
+        "blender_target": "銀座通り連続ファサード、歩道・街路灯",
+        "already_confirmed_on_web": [
+          "建物階数",
+          "外壁色・素材",
+          "店舗ファサード",
+          "看板",
+          "道路舗装"
+        ],
+        "rain_sensitive": "店舗看板・外壁色、歩行動画",
+        "folder": "data/field_capture/CP12/",
+        "photo_filename_example": "CP12_facade_left_01.jpg",
+        "video_filename_example": "CP12_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5795447,
+          35.2921302
+        ]
+      },
+      "properties": {
+        "cp_id": "CP13",
+        "name": "田越川・橋周辺",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 4,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 8,
+        "video_seconds": 20,
+        "direction": "橋上から上下流、橋の左右側面、道路両方向、護岸",
+        "missing_elements": "水位、護岸、橋桁、欄干、河川沿い建物、植栽、高低差",
+        "blender_target": "河川断面、橋梁、護岸、水面",
+        "already_confirmed_on_web": [],
+        "rain_sensitive": "増水時は水位比較不可、橋上撮影の安全",
+        "folder": "data/field_capture/CP13/",
+        "photo_filename_example": "CP13_facade_left_01.jpg",
+        "video_filename_example": "CP13_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5754561,
+          35.2935665
+        ]
+      },
+      "properties": {
+        "cp_id": "CP14",
+        "name": "住宅地の細街路",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 5,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 6,
+        "video_seconds": 30,
+        "direction": "海側、駅側、左右境界、道路反対側、路地walk",
+        "missing_elements": "現況の路地幅、建物、塀、電柱、側溝、舗装、小物",
+        "blender_target": "細街路断面、住宅境界、生活小物",
+        "already_confirmed_on_web": [
+          "屋根形状",
+          "外壁色・素材",
+          "植栽"
+        ],
+        "rain_sensitive": "舗装・側溝、植栽、歩行動画",
+        "folder": "data/field_capture/CP14/",
+        "photo_filename_example": "CP14_facade_left_01.jpg",
+        "video_filename_example": "CP14_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.574864,
+          35.2974041
+        ]
+      },
+      "properties": {
+        "cp_id": "CP11",
+        "name": "池田通り踏切周辺",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 6,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 8,
+        "video_seconds": 20,
+        "direction": "踏切正面、線路左右、道路両方向、設備左右斜め",
+        "missing_elements": "遮断機、警報機、架線柱、線路高さ、舗装、歩行者幅、看板",
+        "blender_target": "踏切・線路・架線設備、道路との高さ関係",
+        "already_confirmed_on_web": [],
+        "rain_sensitive": "濡れたレール・舗装、安全確保",
+        "folder": "data/field_capture/CP11/",
+        "photo_filename_example": "CP11_facade_left_01.jpg",
+        "video_filename_example": "CP11_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5743749,
+          35.2970499
+        ]
+      },
+      "properties": {
+        "cp_id": "CP03",
+        "name": "なぎさ通り東側",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 7,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 6,
+        "video_seconds": 40,
+        "direction": "海側walk、駅側、左右ファサード、道路反対側",
+        "missing_elements": "店舗の連続面、電柱・電線、歩道幅、舗装、駐停車帯",
+        "blender_target": "なぎさ通り連続ファサード、道路カーブ、路上設備",
+        "already_confirmed_on_web": [],
+        "rain_sensitive": "舗装色、外壁色、看板、歩行動画",
+        "folder": "data/field_capture/CP03/",
+        "photo_filename_example": "CP03_facade_left_01.jpg",
+        "video_filename_example": "CP03_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5735223,
+          35.2966237
+        ]
+      },
+      "properties": {
+        "cp_id": "CP04",
+        "name": "なぎさ通り主要交差点",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 8,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 8,
+        "video_seconds": 30,
+        "direction": "四隅から対角、海側、駅側、左右道路",
+        "missing_elements": "交差点四隅、信号、横断歩道、隅切り、角地建物、標識",
+        "blender_target": "交差点形状、交通設備、角地建物配置",
+        "already_confirmed_on_web": [],
+        "rain_sensitive": "路面表示、信号灯、混雑時の全景",
+        "folder": "data/field_capture/CP04/",
+        "photo_filename_example": "CP04_facade_left_01.jpg",
+        "video_filename_example": "CP04_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5737915,
+          35.2958572
+        ]
+      },
+      "properties": {
+        "cp_id": "CP05",
+        "name": "なぎさ通りから入る路地",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 9,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 5,
+        "video_seconds": 30,
+        "direction": "入口正面、路地内海側walk、駅側、左右境界",
+        "missing_elements": "路地幅、側溝、塀、室外機、電柱、セットバック、舗装",
+        "blender_target": "路地断面、住宅境界、小物配置",
+        "already_confirmed_on_web": [],
+        "rain_sensitive": "側溝・舗装、濡れた塀、歩行動画",
+        "folder": "data/field_capture/CP05/",
+        "photo_filename_example": "CP05_facade_left_01.jpg",
+        "video_filename_example": "CP05_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.572807,
+          35.2951437
+        ]
+      },
+      "properties": {
+        "cp_id": "CP06",
+        "name": "新宿側の住宅地",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 10,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 8,
+        "video_seconds": 30,
+        "direction": "海側、駅側、左右各正面・斜め、道路反対側",
+        "missing_elements": "住宅階数、屋根、外壁、塀、生垣、駐車場、電柱・電線",
+        "blender_target": "住宅ボリューム、屋根、外壁素材、敷地境界",
+        "already_confirmed_on_web": [],
+        "rain_sensitive": "屋根・外壁色、植栽、遠景",
+        "folder": "data/field_capture/CP06/",
+        "photo_filename_example": "CP06_facade_left_01.jpg",
+        "video_filename_example": "CP06_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5717756,
+          35.294703
+        ]
+      },
+      "properties": {
+        "cp_id": "CP07",
+        "name": "住宅地の折れ・小交差点",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 11,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 8,
+        "video_seconds": 20,
+        "direction": "海側、駅側、左右分岐、四隅から対角",
+        "missing_elements": "道路の折れ、勾配、カーブミラー、標識、角地塀、路面",
+        "blender_target": "小交差点形状、勾配、道路設備",
+        "already_confirmed_on_web": [],
+        "rain_sensitive": "勾配と路面境界、ミラー反射",
+        "folder": "data/field_capture/CP07/",
+        "photo_filename_example": "CP07_facade_left_01.jpg",
+        "video_filename_example": "CP07_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5717525,
+          35.2939761
+        ]
+      },
+      "properties": {
+        "cp_id": "CP08",
+        "name": "海への見通しが開く地点",
+        "audit_grade": "C",
+        "mission_class": "主対象",
+        "route_order": 12,
+        "required": true,
+        "priority": "P1-必須",
+        "photo_count": 4,
+        "video_seconds": 40,
+        "direction": "駅側から海側walk、見え始めで停止、振り返り、左右",
+        "missing_elements": "海の出現位置、道路縦断、空の抜け、建物高さ、電柱、植栽",
+        "blender_target": "海へのビューコリドー、カメラ視線、道路縦断",
+        "already_confirmed_on_web": [],
+        "rain_sensitive": "海・遠景の視認性、歩行動画",
+        "folder": "data/field_capture/CP08/",
+        "photo_filename_example": "CP08_facade_left_01.jpg",
+        "video_filename_example": "CP08_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5714426,
+          35.2935943
+        ]
+      },
+      "properties": {
+        "cp_id": "CP09",
+        "name": "国道134号手前・海岸入口",
+        "audit_grade": "B",
+        "mission_class": "差分補完",
+        "route_order": 13,
+        "required": true,
+        "priority": "P2-補完必須",
+        "photo_count": 4,
+        "video_seconds": 20,
+        "direction": "2018年画像の反対向き、海側、駅側、入口正面",
+        "missing_elements": "反対方向、海岸入口、現況ガードレール・標識・横断動線",
+        "blender_target": "国道134号設備、海岸入口、道路接続",
+        "already_confirmed_on_web": [
+          "電柱・電線",
+          "植栽",
+          "道路舗装",
+          "ガードレール"
+        ],
+        "rain_sensitive": "路面・標識色、海側の視認性",
+        "folder": "data/field_capture/CP09/",
+        "photo_filename_example": "CP09_facade_left_01.jpg",
+        "video_filename_example": "CP09_seaside_walk_01.mp4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.573037,
+          35.291083
+        ]
+      },
+      "properties": {
+        "cp_id": "CP10",
+        "name": "逗子海岸・汀線方向",
+        "audit_grade": "B",
+        "mission_class": "差分補完",
+        "route_order": 14,
+        "required": true,
+        "priority": "P2-補完必須",
+        "photo_count": 5,
+        "video_seconds": 30,
+        "direction": "入口から汀線walk、海側、駅側、東西、砂浜断面",
+        "missing_elements": "現在の入口、護岸、設備位置、砂浜勾配、汀線との高さ関係",
+        "blender_target": "海岸地形、護岸、設備、遠景背景",
+        "already_confirmed_on_web": [
+          "植栽",
+          "海岸設備"
+        ],
+        "rain_sensitive": "海面・遠景、砂色、設備素材",
+        "folder": "data/field_capture/CP10/",
+        "photo_filename_example": "CP10_facade_left_01.jpg",
+        "video_filename_example": "CP10_seaside_walk_01.mp4"
+      }
+    }
+  ]
+}
