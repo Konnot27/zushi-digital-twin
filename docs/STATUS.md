@@ -51,11 +51,11 @@
 - `scripts/fetch_gsi_dem.py` によるネットワーク取得は成功。
 - `python3 -m py_compile` による対象Pythonファイルの構文チェックは成功。初回はmacOSシステムPythonの既定pycache先への権限制限で失敗したため、`PYTHONPYCACHEPREFIX=/private/tmp/zushi-gsi-pycache` を指定して再実行した。
 - DEM JSONの寸法、行幅、min/max、有効サンプル数、`z_scale=1.0` の整合性チェックは成功。
-- この環境には`blender`コマンドがなく、Blenderでの実読み込み確認は未実施。クラッシュは発生していない。
+- Blender 4.5.11 LTSをアプリ内CLIから実行し、MASTER、軽量preview、enriched previewの読み込み・保存を確認した。
 - DEMの欠損は主に海域に相当し、インポータは4隅すべてに標高があるセルだけを面にする。
 - 共通モジュールを含む全Pythonファイルの構文チェックは成功。
 - DEM既存グリッド点の補間値一致（4.24 m）、局所座標の往復、線分細分化をPythonで検証済み。
-- Blender CLIがないため`output/zushi_digital_twin.blend`の生成確認は未実施。Blenderクラッシュは発生していない。
+- `output/zushi_preview_enriched.blend`を再読込し、Workbench設定、オブジェクト数、modifierなしを確認した。
 - KartaView・Wikimedia CommonsはAPIキーなしで照会成功。全CPの最終結果に取得エラーなし。
 - MapillaryはGraph APIトークンが未提供のため未照会。登録・トークン取得・課金サービス利用は行っていない。
 - Google Street Viewは自動照会・取得・保存・テクスチャ利用を行っていない。

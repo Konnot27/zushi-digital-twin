@@ -42,19 +42,6 @@ blender --background output/zushi_preview_enriched.blend --render-anim
 
 `fetch_gsi_dem.py` は指定範囲（south 35.2865, west 139.5650, north 35.3025, east 139.5855）の地理院標高タイル（DEM10B、ズーム14）を取得し、`data/terrain/gsi_dem.json` に切り出します。標高はメートルの実値で、`z_scale=1.0`（Z誇張なし）です。取得時とBlender読み込み時の両方で標高min/maxを表示します。再取得にはネットワーク接続が必要です。
 
-### Visual enrichment v1
-
-軽量プレビューを入力に、CP01〜CP10の主動線へ低ポリゴンの景観要素を追加できます。
-
-```bash
-blender --background --python blender/build_enriched_preview.py
-blender --background output/zushi_preview_enriched.blend --render-anim
-```
-
-生成と動画出力を一度に行う場合は `blender --background --python blender/build_enriched_preview.py -- --render` を実行します。成果物は `output/zushi_preview_enriched.blend` と `output/zushi_preview_enriched.mp4`、シーン統計は `output/zushi_preview_enriched_report.json` です。
-
-建物は駅・公共、商業、住宅、海岸の4用途と屋根を色分けし、主動線にはアスファルト、歩道、路肩、砂浜、水面を別マテリアルで配置します。電柱・電線、信号、標識、ガードレール、街路樹・海岸植栽、簡易ファサードも低ポリゴン形状で補います。写真テクスチャやStreet View画像は取得・埋め込みせず、Workbenchの960x540・12 fpsレンダーにより軽量なレビュー用途を維持します。
-
 `blender/geo_utils.py` はOSMとDEMで共通の局所メートル座標変換と、DEMグリッドの双線形標高補間を提供します。建物はフットプリント頂点と重心の標高中央値を水平な地盤面として上向きにextrudeします。道路と鉄道は最大10 m間隔へ細分化して各点のDEM標高へ追従し、地形とのちらつき・埋没を避けるため道路は0.08 m、鉄道は0.12 mだけ上げます。海岸水域は0 m基準、内陸水域と河川は局所DEM標高に0.03 mを加えます。
 
 ## Open imagery audit
