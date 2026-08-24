@@ -18,6 +18,17 @@ python3 scripts/generate_field_capture_mission.py
 
 `build_scene.py` は地形、建物、道路、鉄道、水域を一度に生成し、`output/zushi_digital_twin.blend` へ保存します。Blender GUIでは **Scripting** ワークスペースで同ファイルを開き、**Run Script** を実行しても同じです。GeoJSONやDEMがない場合は、対応するfetchコマンドを先に成功させてください。個別確認用に `import_city.py` と `import_terrain.py` も単独実行できます。
 
+### Lightweight preview
+
+完成済みMASTERを変更せず、逗子駅から逗子海岸までの主動線の左右200 mだけを軽量なWorkbenchシーンへ変換できます。
+
+```bash
+blender --background --python blender/build_preview.py
+blender --background output/zushi_preview.blend --render-anim
+```
+
+最初のコマンドは、建物をマテリアル単位で結合し、道路・鉄道・水域を回廊内へ切り詰めて統合し、DEMを縦横2点おき（元頂点数の1/4以下）に間引きます。出力は `output/zushi_preview.blend`、計測値は `output/zushi_preview_report.json` です。2つ目のコマンドは640x360、12 fps、10秒のWorkbenchカメラアニメーションを `output/zushi_preview.mp4` へ書き出します。生成と動画出力を一度に行う場合は `blender --background --python blender/build_preview.py -- --render` も使えます。
+
 `fetch_gsi_dem.py` は指定範囲（south 35.2865, west 139.5650, north 35.3025, east 139.5855）の地理院標高タイル（DEM10B、ズーム14）を取得し、`data/terrain/gsi_dem.json` に切り出します。標高はメートルの実値で、`z_scale=1.0`（Z誇張なし）です。取得時とBlender読み込み時の両方で標高min/maxを表示します。再取得にはネットワーク接続が必要です。
 
 `blender/geo_utils.py` はOSMとDEMで共通の局所メートル座標変換と、DEMグリッドの双線形標高補間を提供します。建物はフットプリント頂点と重心の標高中央値を水平な地盤面として上向きにextrudeします。道路と鉄道は最大10 m間隔へ細分化して各点のDEM標高へ追従し、地形とのちらつき・埋没を避けるため道路は0.08 m、鉄道は0.12 mだけ上げます。海岸水域は0 m基準、内陸水域と河川は局所DEM標高に0.03 mを加えます。
