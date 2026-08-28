@@ -29,6 +29,17 @@ blender --background output/zushi_preview.blend --render-anim
 
 最初のコマンドは、建物をマテリアル単位で結合し、道路・鉄道・水域を回廊内へ切り詰めて統合し、DEMを縦横2点おき（元頂点数の1/4以下）に間引きます。出力は `output/zushi_preview.blend`、計測値は `output/zushi_preview_report.json` です。2つ目のコマンドは640x360、12 fps、10秒のWorkbenchカメラアニメーションを `output/zushi_preview.mp4` へ書き出します。生成と動画出力を一度に行う場合は `blender --background --python blender/build_preview.py -- --render` も使えます。
 
+### Visual enrichment v1
+
+軽量previewへ、写真テクスチャを使わない用途別建物色、屋根色、歩道・路肩、砂浜・水面、看板プレースホルダ、電柱・電線、信号、標識、ガードレール、植栽、海岸入口設備を追加できます。
+
+```bash
+blender --background --python blender/build_enriched_preview.py
+blender --background output/zushi_preview_enriched.blend --render-anim
+```
+
+出力は `output/zushi_preview_enriched.blend` と `output/zushi_preview_enriched.mp4`（Workbench、960x540、12 fps、12秒）です。要素数とCP01〜CP10の重点改善一覧は `output/zushi_preview_enriched_report.json` に保存します。自動付与の根拠、表現上の限界、現地撮影後の更新方針は [VISUAL_ENRICHMENT_PLAN.md](docs/VISUAL_ENRICHMENT_PLAN.md) を参照してください。Google Street Viewは照会・取得・保存・転載・テクスチャ利用を行いません。
+
 `fetch_gsi_dem.py` は指定範囲（south 35.2865, west 139.5650, north 35.3025, east 139.5855）の地理院標高タイル（DEM10B、ズーム14）を取得し、`data/terrain/gsi_dem.json` に切り出します。標高はメートルの実値で、`z_scale=1.0`（Z誇張なし）です。取得時とBlender読み込み時の両方で標高min/maxを表示します。再取得にはネットワーク接続が必要です。
 
 `blender/geo_utils.py` はOSMとDEMで共通の局所メートル座標変換と、DEMグリッドの双線形標高補間を提供します。建物はフットプリント頂点と重心の標高中央値を水平な地盤面として上向きにextrudeします。道路と鉄道は最大10 m間隔へ細分化して各点のDEM標高へ追従し、地形とのちらつき・埋没を避けるため道路は0.08 m、鉄道は0.12 mだけ上げます。海岸水域は0 m基準、内陸水域と河川は局所DEM標高に0.03 mを加えます。

@@ -23,6 +23,11 @@
 - CP01開始・CP10終了の最短直線順（2.43 km、実歩行見込2.8〜3.2 km）
 - 必須写真84枚、動画390秒、余裕撮影28枚のCSVチェックリスト
 - C判定10地点を主対象、B判定4地点をWeb未確認要素だけに限定した撮影仕様
+- CP01〜CP10実座標に沿う左右200 mの軽量preview回廊
+- 7,436から13オブジェクトへ削減したWorkbench preview生成処理
+- 用途別建物・屋根マテリアルと道路、歩道、路肩、砂浜、水面、護岸のvisual enrichment v1
+- 電柱・電線、信号、標識、ガードレール、街路樹、低木、ベンチ、海岸入口設備の軽量プレースホルダ
+- CP01〜CP10を駅前、商店街、住宅地、海岸入口、海岸の順に見せる12秒カメラアニメーション
 
 ## IN PROGRESS
 
@@ -31,6 +36,7 @@
 - Blender実行環境での完成シーン読み込み確認
 - C判定10地点の現地撮影と、B判定4地点の不足方向・現況差分撮影
 - `checklist.csv`を使った必須28行（写真・動画）＋任意14行（ディテール）の現地進捗記録
+- CP01〜CP10の実測ファサード、看板文言、舗装断面、設備位置によるプレースホルダ置換
 
 ## NEXT
 
@@ -38,18 +44,21 @@
 - CP01/10/12/09の順でWeb画像を仮モデル参照へ適用
 - 逗子市オープンデータによるPOIレイヤー
 - relation・複雑なポリゴン・詳細な道路幅の改善
+- 現地撮影完了後の屋根形式、店舗間口、庇、塀・生垣、海岸設備の個別モデル化
 
 ## Validation notes
 
 - `scripts/fetch_gsi_dem.py` によるネットワーク取得は成功。
 - `python3 -m py_compile` による対象Pythonファイルの構文チェックは成功。初回はmacOSシステムPythonの既定pycache先への権限制限で失敗したため、`PYTHONPYCACHEPREFIX=/private/tmp/zushi-gsi-pycache` を指定して再実行した。
 - DEM JSONの寸法、行幅、min/max、有効サンプル数、`z_scale=1.0` の整合性チェックは成功。
-- この環境には`blender`コマンドがなく、Blenderでの実読み込み確認は未実施。クラッシュは発生していない。
+- Blender 4.5.11 LTSをアプリ内CLIから実行し、MASTER、軽量preview、enriched previewの読み込み・保存を確認した。
 - DEMの欠損は主に海域に相当し、インポータは4隅すべてに標高があるセルだけを面にする。
 - 共通モジュールを含む全Pythonファイルの構文チェックは成功。
 - DEM既存グリッド点の補間値一致（4.24 m）、局所座標の往復、線分細分化をPythonで検証済み。
-- Blender CLIがないため`output/zushi_digital_twin.blend`の生成確認は未実施。Blenderクラッシュは発生していない。
+- `output/zushi_preview_enriched.blend`を再読込し、Workbench設定、オブジェクト数、modifierなしを確認した。
 - KartaView・Wikimedia CommonsはAPIキーなしで照会成功。全CPの最終結果に取得エラーなし。
 - MapillaryはGraph APIトークンが未提供のため未照会。登録・トークン取得・課金サービス利用は行っていない。
 - Google Street Viewは自動照会・取得・保存・テクスチャ利用を行っていない。
 - ミッションGeoJSON・CSVを監査JSONから生成し、CP数、B/C内訳、必須列、座標一致、撮影量を検証済み。
+- visual enrichmentは監査のB/C判定と撮影ミッションの不足要素だけを参照し、画像ファイルは取得・保存・埋め込みしていない。
+- enriched previewはWorkbench、960×540、12 fps、144フレーム。生成レポートでオブジェクト数、容量、追加要素数、重点CPを記録する。

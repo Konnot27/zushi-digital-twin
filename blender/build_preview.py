@@ -29,12 +29,16 @@ REPORT_PATH = ROOT / "output" / "zushi_preview_report.json"
 # Station to Zushi Beach.  The crop is the union of 200 m buffers around these
 # segments rather than a broad rectangular bounding box.
 CORRIDOR = (
-    (0.0, 0.0),
-    (-80.0, -150.0),
-    (-310.0, -235.0),
-    (-620.0, -255.0),
-    (-930.0, -285.0),
-    (-1230.0, -310.0),
+    (35.5, 146.4),   # CP01 JR Zushi Station east entrance
+    (-47.1, 73.5),   # CP02 shopping-street entrance
+    (-365.7, 83.5),  # CP03 Nagisa-dori
+    (-443.2, 36.0),  # CP04 principal intersection
+    (-418.7, -49.3), # CP05 lane entrance
+    (-508.2, -128.7),
+    (-601.9, -177.8),
+    (-604.0, -258.7),
+    (-632.1, -301.2),# CP09 beach entrance
+    (-487.3, -580.8),# CP10 Zushi Beach
 )
 CORRIDOR_HALF_WIDTH = 200.0
 TERRAIN_STRIDE = 2
@@ -291,10 +295,10 @@ def setup_camera_and_render():
     camera_data.clip_end = 5000.0
     scene.camera = camera
     keyframes = (
-        (1, (-600.0, -1150.0, 950.0), (-600.0, -220.0, 0.0)),
-        (34, (90.0, -300.0, 170.0), (-60.0, -90.0, 8.0)),
-        (82, (-540.0, -570.0, 135.0), (-720.0, -265.0, 5.0)),
-        (120, (-1080.0, -610.0, 115.0), (-1240.0, -300.0, 1.0)),
+        (1, (-300.0, -720.0, 850.0), (-300.0, -170.0, 0.0)),
+        (34, (115.0, -40.0, 170.0), (20.0, 125.0, 8.0)),
+        (82, (-270.0, -170.0, 135.0), (-445.0, 15.0, 5.0)),
+        (120, (-510.0, -820.0, 145.0), (-487.0, -580.0, 1.0)),
     )
     for frame, location, target in keyframes:
         camera.location = location
